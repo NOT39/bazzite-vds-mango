@@ -5,8 +5,8 @@ set -oue pipefail
 KERNEL_VER=$(rpm -q --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-ogc || rpm -q --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel)
 echo "Compilando vds-mango para o kernel: ${KERNEL_VER}"
 
-# Instala apenas as dependências necessárias (sem bluez-libs-devel que conflita com terra-bluez-libs)
-dnf5 install -y git cmake gcc gcc-c++ make pkgconfig libevdev-devel systemd-devel dbus-devel opus-devel pipewire-devel alsa-lib-devel
+# Instala todas as dependências necessárias (incluindo Qt6 para a UI do vds-mango)
+dnf5 install -y git cmake gcc gcc-c++ make pkgconfig libevdev-devel systemd-devel dbus-devel opus-devel pipewire-devel alsa-lib-devel qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtsvg-devel
 
 # Monta a URL completa do repositório para clonar sem cortes
 HOST="github.com"
@@ -15,7 +15,7 @@ REPO="vds-mango"
 git clone "https://${HOST}/${OWNER}/${REPO}.git" /tmp/vds-mango
 cd /tmp/vds-mango
 
-# Compila o daemon em userspace (vdsd / vdsctl)
+# Compila o daemon e a interface em userspace
 cmake -B build -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build -j"$(nproc)"
 cmake --install build
