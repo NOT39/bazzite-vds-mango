@@ -13,5 +13,3 @@ modules:
     system:
       enabled:
         - vdsd.service
-
-  - type: signing
