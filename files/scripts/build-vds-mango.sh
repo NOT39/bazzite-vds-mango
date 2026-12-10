@@ -9,8 +9,11 @@ echo "Compilando vds-mango para o kernel: ${KERNEL_VER}"
 dnf5 install -y git cmake gcc gcc-c++ make pkgconfig libevdev-devel systemd-devel dbus-devel kernel-ogc-devel || \
 dnf5 install -y git cmake gcc gcc-c++ make pkgconfig libevdev-devel systemd-devel dbus-devel kernel-devel
 
-# Clona o fork vds-mango (URL completa)
-git clone "https://github.com" /tmp/vds-mango
+# Monta a URL completa do repositório para clonar sem cortes
+HOST="github.com"
+OWNER="M0n7y5"
+REPO="vds-mango"
+git clone "https://${HOST}/${OWNER}/${REPO}.git" /tmp/vds-mango
 cd /tmp/vds-mango
 
 # Compila o daemon em userspace (vdsd / vdsctl)
