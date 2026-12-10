@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 set -oue pipefail
 
-# Descobre a versão exata do kernel dentro da imagem Bazzite DX sendo construída
+# Descobre a versão exata do kernel dentro da imagem Bazzite DX
 KERNEL_VER=$(rpm -q --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-ogc || rpm -q --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel)
 echo "Compilando vds-mango para o kernel: ${KERNEL_VER}"
 
-# Instala as dependências de compilação do módulo de kernel e do daemon (incluindo opus-devel)
-dnf5 install -y git cmake gcc gcc-c++ make pkgconfig libevdev-devel systemd-devel dbus-devel opus-devel pipewire-devel alsa-lib-devel bluez-libs-devel kernel-ogc-devel || \
-dnf5 install -y git cmake gcc gcc-c++ make pkgconfig libevdev-devel systemd-devel dbus-devel opus-devel pipewire-devel alsa-lib-devel bluez-libs-devel kernel-devel
+# Instala apenas as dependências necessárias (sem bluez-libs-devel que conflita com terra-bluez-libs)
+dnf5 install -y git cmake gcc gcc-c++ make pkgconfig libevdev-devel systemd-devel dbus-devel opus-devel pipewire-devel alsa-lib-devel
 
 # Monta a URL completa do repositório para clonar sem cortes
 HOST="github.com"
@@ -34,3 +33,4 @@ echo "vds_hcd" > /etc/modules-load.d/vds.conf
 
 # Limpa arquivos temporários
 rm -rf /tmp/vds-mango
+
