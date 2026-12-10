@@ -9,7 +9,4 @@ modules:
     scripts:
       - build-vds-mango.sh
 
-  - type: systemd
-    system:
-      enabled:
-        - vdsd.service
+  - type: signing
