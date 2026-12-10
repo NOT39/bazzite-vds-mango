@@ -5,9 +5,9 @@ set -oue pipefail
 KERNEL_VER=$(rpm -q --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-ogc || rpm -q --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel)
 echo "Compilando vds-mango para o kernel: ${KERNEL_VER}"
 
-# Instala as dependências de compilação do módulo de kernel e do daemon
-dnf5 install -y git cmake gcc gcc-c++ make pkgconfig libevdev-devel systemd-devel dbus-devel kernel-ogc-devel || \
-dnf5 install -y git cmake gcc gcc-c++ make pkgconfig libevdev-devel systemd-devel dbus-devel kernel-devel
+# Instala as dependências de compilação do módulo de kernel e do daemon (incluindo opus-devel)
+dnf5 install -y git cmake gcc gcc-c++ make pkgconfig libevdev-devel systemd-devel dbus-devel opus-devel pipewire-devel alsa-lib-devel bluez-libs-devel kernel-ogc-devel || \
+dnf5 install -y git cmake gcc gcc-c++ make pkgconfig libevdev-devel systemd-devel dbus-devel opus-devel pipewire-devel alsa-lib-devel bluez-libs-devel kernel-devel
 
 # Monta a URL completa do repositório para clonar sem cortes
 HOST="github.com"
